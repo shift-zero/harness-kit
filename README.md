@@ -11,29 +11,29 @@ files you can use at the moment of an unresolved decision.
 ## Install
 
 ```bash
-npm install -g harness-kit
+npm install -g @shift-zero/harness-kit
 ```
 
 Or use directly with `npx` (no install needed):
 
 ```bash
-npx harness-kit
+npx @shift-zero/harness-kit
 ```
 
 ## Usage
 
 ```bash
 # List all 12 theses
-harness-kit
+npx @shift-zero/harness-kit
 
 # Read thesis 6: "Make the repository teach the agent"
-harness-kit thesis 6
+npx @shift-zero/harness-kit thesis 6
 
 # Generate AGENTS.md + ARCHITECTURE.md scaffolding for your repo
-harness-kit scaffold
+npx @shift-zero/harness-kit scaffold
 
 # With custom name
-harness-kit scaffold --name my-project --dir ../my-repo
+npx @shift-zero/harness-kit scaffold --name my-project --dir ../my-repo
 ```
 
 ## The 12 Theses

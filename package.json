@@ -1,5 +1,5 @@
 {
-  "name": "harness-kit",
+  "name": "@shift-zero/harness-kit",
   "version": "1.0.0",
   "description": "A distilled reference, scaffold generator, and checklist for Ryan Lopopolo's 12 theses of harness engineering",
   "homepage": "https://github.com/shift-zero/harness-kit",

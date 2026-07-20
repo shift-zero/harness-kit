@@ -26,9 +26,9 @@ reference. When you need full depth, follow the source links in each thesis.
 ### From the CLI
 
 ```bash
-npx harness-kit          # List all 12 theses with summaries
-npx harness-kit scaffold # Generate AGENTS.md + ARCHITECTURE.md scaffolding for your repo
-npx harness-kit thesis 6 # Read thesis 6 in detail
+npx @shift-zero/harness-kit          # List all 12 theses with summaries
+npx @shift-zero/harness-kit scaffold # Generate AGENTS.md + ARCHITECTURE.md scaffolding for your repo
+npx @shift-zero/harness-kit thesis 6 # Read thesis 6 in detail
 ```
 
 ### As a reference bundle
@@ -44,7 +44,7 @@ When you encounter an unresolved decision while working on another repo:
 
 ```bash
 cd your-repo
-npx harness-kit scaffold --name my-project
+npx @shift-zero/harness-kit scaffold --name my-project
 ```
 
 This generates AGENTS.md and ARCHITECTURE.md templates following harness-engineering
