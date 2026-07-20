@@ -1,0 +1,25 @@
+{
+  "name": "harness-kit",
+  "version": "1.0.0",
+  "description": "A distilled reference, scaffold generator, and checklist for Ryan Lopopolo's 12 theses of harness engineering",
+  "homepage": "https://github.com/shift-zero/harness-kit",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "harness-kit": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "theses/",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "README.md"
+  ],
+  "keywords": [
+    "harness-engineering",
+    "agent-context",
+    "coding-agents",
+    "AI-engineering",
+    "repository-design"
+  ]
+}
