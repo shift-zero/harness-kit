@@ -1,7 +1,7 @@
 {
   "name": "@shift-zero/harness-kit",
-  "version": "1.0.0",
-  "description": "A distilled reference, scaffold generator, and checklist for Ryan Lopopolo's 12 theses of harness engineering",
+  "version": "1.1.0",
+  "description": "Reference, playbooks, scaffold generator, and ICM cross-reference for harness engineering (12 theses by Ryan Lopopolo)",
   "homepage": "https://github.com/shift-zero/harness-kit",
   "license": "MIT",
   "type": "module",
@@ -11,6 +11,8 @@
   "files": [
     "cli.js",
     "theses/",
+    "playbooks/",
+    "crossref/",
     "AGENTS.md",
     "ARCHITECTURE.md",
     "README.md"

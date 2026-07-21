@@ -34,6 +34,15 @@ npx @shift-zero/harness-kit scaffold
 
 # With custom name
 npx @shift-zero/harness-kit scaffold --name my-project --dir ../my-repo
+
+# Run a repository review (diagnostic)
+npx @shift-zero/harness-kit review
+
+# Run the guided job-improvement playbook
+npx @shift-zero/harness-kit improve
+
+# Read the ICM ↔ Harness Engineering cross-reference
+npx @shift-zero/harness-kit crossref
 ```
 
 ## The 12 Theses
@@ -52,6 +61,14 @@ npx @shift-zero/harness-kit scaffold --name my-project --dir ../my-repo
 | 10 | **Preserve coherence and own lifetime risk** | Planning migrations; managing dependencies |
 | 11 | **Run known work as a continuous loop** | Automating settled tasks |
 | 12 | **Optimize for measured effectiveness** | Evaluating whether a harness change is worth it |
+
+## Playbooks (new in v1.1.0)
+
+| Command | Playbook | What it does |
+|---------|----------|--------------|
+| `harness-kit review` | **Repository Review** | Assess whether a repo's context, tools, architecture, proof, and authority let an agent complete real jobs. Follows Lopopolo's repository-review playbook. |
+| `harness-kit improve` | **Improve One Job** | Baseline → locate gap → intervention → verify → rerun. Closes one operational loop. |
+| `harness-kit crossref` | **ICM Mapping** | Cross-references harness engineering principles with ICM methodology (Identity, Coherency, Modularity). Shows how the two frameworks complement each other. |
 
 ## This repo practices what it preaches
 

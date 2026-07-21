@@ -3,17 +3,24 @@
  * harness-kit — A CLI for harness engineering principles.
  *
  * Usage:
- *   harness-kit             List all 12 theses with summaries
- *   harness-kit thesis N    Read thesis N in detail
- *   harness-kit scaffold    Generate AGENTS.md + ARCHITECTURE.md scaffolding
+ *   harness-kit              List all 12 theses with summaries
+ *   harness-kit thesis N     Read thesis N in detail
+ *   harness-kit scaffold     Generate AGENTS.md + ARCHITECTURE.md scaffolding
+ *   harness-kit review       Run a repository review (broad diagnostic)
+ *   harness-kit improve      Guided playbook for improving one harnessed job
+ *   harness-kit crossref     Read the ICM ↔ Harness Engineering cross-reference
+ *   harness-kit playbook     List available playbooks
  */
 
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createInterface } from "node:readline";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const THESES_DIR = join(__dirname, "theses");
+const PLAYBOOKS_DIR = join(__dirname, "playbooks");
+const CROSSREF_DIR = join(__dirname, "crossref");
 const SCAFFOLD_DIR = join(THESES_DIR, "_scaffold");
 
 const THESIS_TITLES = [
@@ -51,14 +58,19 @@ const THESIS_DESCRIPTIONS = [
 function listTheses() {
   console.log("\n  📚 Harness Engineering — 12 Theses\n");
   for (let i = 1; i <= 12; i++) {
-    const summary = THESIS_DESCRIPTIONS[i];
-    const preview = summary.length > 72 ? summary.slice(0, 69) + "..." : summary;
+    const preview = THESIS_DESCRIPTIONS[i].length > 72
+      ? THESIS_DESCRIPTIONS[i].slice(0, 69) + "..."
+      : THESIS_DESCRIPTIONS[i];
     console.log(`  ${String(i).padStart(2)}. ${THESIS_TITLES[i]}`);
     console.log(`     ${preview}\n`);
   }
   console.log("  Commands:");
-  console.log("    harness-kit thesis N    — Read thesis N in full");
-  console.log("    harness-kit scaffold    — Generate AGENTS.md + ARCHITECTURE.md for your repo\n");
+  console.log("    harness-kit thesis N     — Read thesis N in full");
+  console.log("    harness-kit scaffold     — Generate AGENTS.md + ARCHITECTURE.md");
+  console.log("    harness-kit review       — Repository review (broad diagnostic)");
+  console.log("    harness-kit improve      — Guided job-improvement playbook");
+  console.log("    harness-kit crossref     — ICM ↔ Harness Engineering cross-reference");
+  console.log("    harness-kit playbook     — List operational playbooks\n");
 }
 
 function showThesis(n) {
@@ -67,7 +79,8 @@ function showThesis(n) {
     console.error(`Unknown thesis: ${n}. Choose 1–12.`);
     process.exit(1);
   }
-  const file = join(THESES_DIR, `${String(num).padStart(2, "0")}-${THESIS_TITLES[num].toLowerCase().replace(/\s+/g, "-")}.md`);
+  const slug = THESIS_TITLES[num].toLowerCase().replace(/[,\s]+/g, "-").replace(/-+/g, "-");
+  const file = join(THESES_DIR, `${String(num).padStart(2, "0")}-${slug}.md`);
   if (!existsSync(file)) {
     console.error(`Thesis file not found: ${file}`);
     process.exit(1);
@@ -80,7 +93,6 @@ function scaffold(options) {
   const name = options.name || "my-project";
   const targetDir = options.dir || ".";
 
-  // Create target directory if it doesn't exist
   if (!existsSync(targetDir)) {
     mkdirSync(targetDir, { recursive: true });
   }
@@ -149,6 +161,83 @@ docs, commands, and proof for each.)*
   }
 }
 
+function showReview() {
+  const file = join(PLAYBOOKS_DIR, "repository-review.md");
+  if (!existsSync(file)) {
+    console.log("Repository Review Playbook not bundled yet.");
+    console.log("Source: https://github.com/lopopolo/harness-engineering/blob/trunk/playbooks/repository-review.md");
+    process.exit(1);
+  }
+  const content = readFileSync(file, "utf-8");
+  console.log(content);
+}
+
+function showImprove() {
+  const file = join(PLAYBOOKS_DIR, "improve-harness.md");
+  if (!existsSync(file)) {
+    console.log("Improve One Harnessed Job playbook not bundled yet.");
+    console.log("Source: https://github.com/lopopolo/harness-engineering/blob/trunk/playbooks/improve-harness.md");
+    process.exit(1);
+  }
+  const content = readFileSync(file, "utf-8");
+  console.log(content);
+}
+
+function showCrossref() {
+  const file = join(CROSSREF_DIR, "README.md");
+  if (!existsSync(file)) {
+    console.log("Cross-reference not bundled yet.");
+    process.exit(1);
+  }
+  const content = readFileSync(file, "utf-8");
+  console.log(content);
+}
+
+function listPlaybooks() {
+  console.log("\n  📋 Harness Engineering — Operational Playbooks\n");
+  console.log("  review     — Repository Review: assess whether a repo's harness");
+  console.log("               lets an agent complete real jobs");
+  console.log("  improve    — Improve One Harnessed Job: baseline → gap → fix → verify\n");
+  console.log("  Commands:");
+  console.log("    harness-kit review       — Run a repository review");
+  console.log("    harness-kit improve      — Run the job improvement playbook");
+  console.log("    harness-kit crossref     — ICM mapping\n");
+}
+
+function runImproveGuide() {
+  console.log("\n  🔧 Improve One Harnessed Job — Guided Playbook\n");
+  console.log("  This interactive guide walks through the 6-step loop:\n");
+  console.log("  Step 1: Establish scope and authority");
+  console.log("  Step 2: Observe the baseline");
+  console.log("  Step 3: Locate the earliest failed handoff");
+  console.log("  Step 4: State one intervention hypothesis");
+  console.log("  Step 5: Implement and verify at the claim boundary");
+  console.log("  Step 6: Run a fresh trajectory\n");
+  console.log("  Non-interactive mode — record your results in a structured format:\n");
+  console.log("  ---");
+  console.log("  ## Job Contract");
+  console.log("  Target and revision:");
+  console.log("  Relevant external state:");
+  console.log("  Fixed worker:");
+  console.log("  Representative job:");
+  console.log("  Accepted outcome:");
+  console.log("  Suspected harness gap:");
+  console.log("");
+  console.log("  ## Baseline Evidence");
+  console.log("  (observable outcome, not summary)");
+  console.log("");
+  console.log("  ## Earliest Failed Handoff");
+  console.log("  Type: context | capability | domain | authority | proof | feedback | limitation");
+  console.log("  Owner:");
+  console.log("");
+  console.log("  ## Intervention");
+  console.log("  If <intervention> at <owner>, then <behavior change> because <mechanism>.");
+  console.log("");
+  console.log("  ## Verification");
+  console.log("  (what was checked and what the rerun showed)");
+  console.log("  ---\n");
+}
+
 // --- Main ---
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -164,19 +253,30 @@ if (!cmd || cmd === "list" || cmd === "ls") {
     name: nameIdx >= 0 ? args[nameIdx + 1] : undefined,
     dir: dirIdx >= 0 ? args[dirIdx + 1] : undefined,
   });
+} else if (cmd === "review" || cmd === "r") {
+  showReview();
+} else if (cmd === "improve" || cmd === "i") {
+  runImproveGuide();
+} else if (cmd === "crossref" || cmd === "x") {
+  showCrossref();
+} else if (cmd === "playbook" || cmd === "p") {
+  listPlaybooks();
 } else if (cmd === "--help" || cmd === "-h" || cmd === "help") {
   console.log(`
   harness-kit — Harness engineering reference and scaffolding
 
   Usage:
-    harness-kit                  List all 12 theses
-    harness-kit thesis N         Read thesis N in detail
-    harness-kit scaffold         Generate AGENTS.md + ARCHITECTURE.md for current dir
-    harness-kit scaffold --name my-project  Scaffold with a custom project name
+    harness-kit                   List all 12 theses
+    harness-kit thesis N          Read thesis N in detail
+    harness-kit scaffold          Generate AGENTS.md + ARCHITECTURE.md
+    harness-kit review            Run a repository review
+    harness-kit improve           Guided job-improvement playbook
+    harness-kit crossref          ICM ↔ Harness Engineering cross-reference
 
   Examples:
-    harness-kit thesis 6         Read "Make the repository teach the agent"
-    harness-kit scaffold --dir ../my-repo  Generate files in ../my-repo
+    harness-kit thesis 6          Read "Make the repository teach the agent"
+    harness-kit scaffold --name my-repo --dir ../my-repo
+    harness-kit crossref          Show the ICM mapping
   `);
 } else {
   console.error(`Unknown command: ${cmd}. Try --help`);
